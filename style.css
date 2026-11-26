@@ -71,19 +71,37 @@ a { color: var(--accent); font-weight: 600; text-decoration: none; }
   .site-header nav a:hover { color: var(--accent); }
 }
 
-/* Buttons */
+/* Buttons (desktop): a hard offset block sits behind each button. On hover or press the
+   button sinks into it while a mahogany colour sweep slides across. */
 .btn {
+  position: relative; isolation: isolate; overflow: hidden;
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 48px; padding: 0.7rem 1.6rem;
   border: 1.5px solid transparent;
   border-radius: var(--radius);
   font-weight: 600; font-size: 0.98rem; letter-spacing: 0.005em; text-align: center;
+  transition: color 0.3s ease, border-color 0.3s ease,
+    transform 0.2s cubic-bezier(0.2, 0.7, 0.1, 1), box-shadow 0.2s cubic-bezier(0.2, 0.7, 0.1, 1);
 }
-.btn-solid { background: var(--accent); border-color: var(--accent); color: var(--plaster); }
-.btn-outline { background: transparent; border-color: var(--mahogany); color: var(--mahogany); }
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--mahogany);
+  transform: translateX(-101%);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.btn-solid { background: var(--accent); border-color: var(--accent); color: var(--plaster); box-shadow: 5px 5px 0 var(--mahogany); }
+.btn-outline { background: transparent; border-color: var(--mahogany); color: var(--mahogany); box-shadow: 5px 5px 0 var(--accent); }
+.btn:active, .btn:focus-visible { transform: translate(5px, 5px); box-shadow: 0 0 0 transparent; }
+.btn:focus-visible::before { transform: translateX(0); }
+.btn-solid:focus-visible { border-color: var(--mahogany); color: var(--plaster); }
+.btn-outline:focus-visible { color: var(--plaster); }
 @media (hover: hover) {
-  .btn-solid:hover { background: var(--mahogany); border-color: var(--mahogany); color: var(--plaster); }
-  .btn-outline:hover { background: var(--mahogany); color: var(--plaster); }
+  .btn:hover::before { transform: translateX(0); }
+  .btn-solid:hover { border-color: var(--mahogany); color: var(--plaster); }
+  .btn-outline:hover { color: var(--plaster); }
+}
+@media (hover: hover) and (min-width: 760px) {
+  .btn:hover { transform: translate(5px, 5px); box-shadow: 0 0 0 transparent; }
 }
 
 /* Hero */
@@ -202,13 +220,23 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1.1; }
 .carousel-bar p { margin: 0; font-size: 0.95rem; color: var(--muted); }
 .band-dark .carousel-bar p { color: rgba(237, 232, 223, 0.75); }
 .pause {
-  font: inherit; font-weight: 600; font-size: 0.95rem;
-  min-height: 44px; padding: 0.4rem 1.2rem;
-  color: var(--accent); background: transparent;
-  border: 1.5px solid currentColor; border-radius: var(--radius);
-  cursor: pointer;
+  position: relative; flex: none; width: 44px; height: 44px; padding: 0;
+  color: var(--accent); background: transparent; border: 0; cursor: pointer;
 }
 .band-dark .pause { color: var(--plaster); }
+.pause::before, .pause::after {
+  content: ""; position: absolute; top: 50%; left: 50%;
+  width: 4px; height: 16px; background: currentColor;
+}
+.pause::before { transform: translate(-7px, -50%); }
+.pause::after { transform: translate(3px, -50%); }
+.pause.is-paused::before {
+  width: 16px; height: 18px; transform: translate(-6px, -50%);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  animation: pop 0.3s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.pause.is-paused::after { display: none; }
+@keyframes pop { from { opacity: 0; scale: 0.4; } to { opacity: 1; scale: 1; } }
 @media (hover: hover) {
   .pause:hover { color: var(--mahogany); }
   .band-dark .pause:hover { color: var(--plaster-deep); }
@@ -357,10 +385,17 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1.1; }
   .hero-sub { grid-column: 2; grid-row: 3; margin: 0; font-size: 1rem; line-height: 1.55; opacity: 0; animation: fade 0.6s 1s ease forwards; }
   .hero-actions {
     grid-column: 1 / -1; grid-row: 4; margin-top: 2rem;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+    display: grid; grid-template-columns: 1fr; gap: 1.1rem;
     opacity: 0; animation: fade 0.6s 1.3s ease forwards;
   }
-  .hero-actions .btn { min-height: 52px; padding-inline: 0.5rem; }
+
+  /* Buttons (mobile): full-width keys, 56px tall, with a flat edge underneath that
+     the button presses down into when tapped. */
+  .btn { min-height: 56px; font-size: 1rem; }
+  .btn-solid { box-shadow: 0 5px 0 var(--mahogany); }
+  .btn-outline { box-shadow: 0 5px 0 var(--accent); }
+  .btn:active, .btn:focus-visible { transform: translateY(5px); box-shadow: 0 0 0 transparent; }
+  .btn:active::before { transform: translateX(0); transition-duration: 0.2s; }
 
   /* Skill ticker */
   .ticker { display: block; overflow: hidden; background: var(--accent); color: var(--plaster); }
@@ -387,7 +422,7 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1.1; }
   .band { order: 2; margin-bottom: 2rem; padding-block: 2.5rem 2rem; }
   .project-info { order: 3; }
   .project h3 { font-size: clamp(2.4rem, 13vw, 3.4rem); }
-  .links { display: grid; grid-template-columns: 1fr 1fr; }
+  .links { display: grid; grid-template-columns: 1fr; gap: 1.1rem; }
   .links .btn { padding-inline: 0.5rem; white-space: nowrap; }
   .links .btn:only-child { grid-column: 1 / -1; }
 
@@ -470,4 +505,29 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1.1; }
 
 @media (max-width: 360px) {
   .hero-sub { font-size: 0.9rem; }
+}
+
+/* ---------------------------------------------------------------------
+   Hero text motion. script.js splits the name into letters and the intro
+   into words, then adds .has-motion to the hero.
+   --------------------------------------------------------------------- */
+.has-motion .line > span, .has-motion .wi { transform: none; animation: none; }
+.ch {
+  display: inline-block;
+  animation: letter 0.85s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  animation-delay: calc(0.15s + var(--i) * 38ms);
+}
+.has-motion .hero-body, .has-motion .hero-sub { opacity: 1; animation: none; }
+.sw {
+  display: inline-block; opacity: 0;
+  animation: wordIn 0.65s cubic-bezier(0.2, 0.7, 0.1, 1) forwards;
+  animation-delay: calc(1s + var(--i) * 24ms);
+}
+.has-motion .hero-actions { opacity: 0; animation: fade 0.6s 1.6s ease forwards; }
+@keyframes letter { from { transform: translateY(105%) rotate(5deg); } to { transform: none; } }
+@keyframes wordIn { from { opacity: 0; transform: translateY(0.7em); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn::before, .btn { transition: none; }
+  .ch, .sw, .has-motion .hero-actions { animation: none; opacity: 1; transform: none; }
 }

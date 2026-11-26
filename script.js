@@ -137,7 +137,7 @@ function initCarousel(gallery) {
 
   bar.button.addEventListener("click", () => {
     setHold("button", !hold.button);
-    bar.button.textContent = hold.button ? "Play" : "Pause";
+    setPauseState(bar.button, hold.button);
   });
 
   new IntersectionObserver((entries) => {
@@ -148,6 +148,13 @@ function initCarousel(gallery) {
 
   measure();
   requestAnimationFrame(tick);
+}
+
+// The pause button is an icon only; CSS draws the bars or the triangle.
+function setPauseState(button, isPaused) {
+  button.classList.toggle("is-paused", isPaused);
+  button.setAttribute("aria-label", isPaused ? "Play slideshow" : "Pause slideshow");
+  button.title = isPaused ? "Play" : "Pause";
 }
 
 function cloneInert(node) {
@@ -172,7 +179,7 @@ function buildBar(count, reduceMotion) {
     button = document.createElement("button");
     button.type = "button";
     button.className = "pause";
-    button.textContent = "Pause";
+    setPauseState(button, false);
     element.append(button);
   }
   return { element, button };
@@ -227,8 +234,9 @@ function initDeck(gallery) {
   const count = el("span");
   const name = el("strong");
   caption.append(count, name);
-  const pause = el("button", "pause", "Pause");
+  const pause = el("button", "pause");
   pause.type = "button";
+  setPauseState(pause, false);
   const row = el("div", "deck-row");
   row.append(caption, pause);
 
@@ -319,7 +327,7 @@ function initDeck(gallery) {
 
   pause.addEventListener("click", () => {
     paused = !paused;
-    pause.textContent = paused ? "Play" : "Pause";
+    setPauseState(pause, paused);
     schedule();
   });
   document.addEventListener("visibilitychange", schedule);
@@ -408,7 +416,41 @@ function initTabbar() {
   setActive("top");
 }
 
+/* ------------------------------------------------------------------
+   Hero text motion: the name rises letter by letter, the intro appears
+   word by word. Skipped when the visitor prefers reduced motion.
+------------------------------------------------------------------- */
+function initHeroMotion() {
+  const hero = document.querySelector(".hero");
+  if (!hero || REDUCE.matches) return;
+
+  let index = 0;
+  hero.querySelectorAll("h1 .wi").forEach((word) => {
+    const text = word.textContent;
+    word.textContent = "";
+    for (const char of text) {
+      const letter = el("span", "ch", char);
+      letter.style.setProperty("--i", index++);
+      word.append(letter);
+    }
+  });
+
+  const intro = hero.querySelector(".hero-sub");
+  if (intro) {
+    const words = intro.textContent.trim().split(/\s+/);
+    intro.textContent = "";
+    words.forEach((text, i) => {
+      const word = el("span", "sw", text);
+      word.style.setProperty("--i", i);
+      intro.append(word);
+      if (i < words.length - 1) intro.append(" ");
+    });
+  }
+  hero.classList.add("has-motion");
+}
+
 /* ------------------------------------------------------------------ */
+initHeroMotion();
 fillContact();
 fillYear();
 document.querySelectorAll(".gallery").forEach((gallery) => {
