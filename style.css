@@ -6,13 +6,13 @@
   --ink: #1E130F;
   --muted: #6B5249;
   --accent: #2D4B8E;
-  --accent-soft: rgba(45, 75, 142, 0.11);
-  --line: rgba(58, 36, 30, 0.2);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --line: color-mix(in srgb, var(--mahogany) 20%, transparent);
 
   --serif: "Sora", system-ui, sans-serif;
   --sans: "Hanken Grotesk", system-ui, sans-serif;
 
-  --radius: 6px;
+  --radius: 8px;
   --wrap: 1100px;
 }
 
@@ -51,16 +51,16 @@ a { color: var(--accent); font-weight: 600; text-decoration: none; transition: c
   a:hover { color: var(--mahogany); }
 }
 
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
 .wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
 
-/* Header & Navigation hover upgrade */
+/* Header & Navigation hover micro-interactions */
 .site-header {
   position: sticky; top: 0; z-index: 10;
-  background: rgba(237, 232, 223, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--plaster) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
 }
 .bar {
@@ -92,7 +92,7 @@ a { color: var(--accent); font-weight: 600; text-decoration: none; transition: c
 }
 .site-header nav a::after {
   content: "";
-  position: absolute; left: 0.85rem; right: 0.85rem; bottom: 5px;
+  position: absolute; left: 0.9rem; right: 0.9rem; bottom: 5px;
   height: 2px; border-radius: 999px;
   background: var(--accent);
   transform: scaleX(0); transform-origin: center;
@@ -117,7 +117,7 @@ a { color: var(--accent); font-weight: 600; text-decoration: none; transition: c
   transform: scaleX(1);
 }
 
-/* Modern Buttons with wipe & arrow glide */
+/* Modern Tactile Buttons */
 .btn {
   position: relative; isolation: isolate; overflow: hidden;
   display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
@@ -144,13 +144,16 @@ a { color: var(--accent); font-weight: 600; text-decoration: none; transition: c
 
 .btn-solid {
   background: var(--accent); border-color: var(--accent); color: var(--plaster);
-  box-shadow: 0 10px 22px -12px rgba(45, 75, 142, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--accent) 68%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 .btn-solid::before { background: var(--mahogany); }
 
 .btn-outline {
-  background: var(--plaster-elevated); border-color: rgba(58, 36, 30, 0.34); color: var(--mahogany);
-  box-shadow: 0 8px 18px -14px rgba(58, 36, 30, 0.45);
+  background: var(--plaster-elevated);
+  border-color: color-mix(in srgb, var(--mahogany) 34%, transparent);
+  color: var(--mahogany);
+  box-shadow: 0 8px 18px -14px color-mix(in srgb, var(--mahogany) 48%, transparent);
 }
 .btn-outline::before { background: var(--accent); }
 
@@ -164,11 +167,11 @@ a { color: var(--accent); font-weight: 600; text-decoration: none; transition: c
   .btn:hover::before { transform: translateX(0); }
   .btn-solid:hover {
     border-color: var(--mahogany); color: var(--plaster);
-    box-shadow: 0 14px 26px -12px rgba(58, 36, 30, 0.55);
+    box-shadow: 0 14px 26px -12px color-mix(in srgb, var(--mahogany) 55%, transparent);
   }
   .btn-outline:hover {
     border-color: var(--accent); color: var(--plaster);
-    box-shadow: 0 14px 24px -12px rgba(45, 75, 142, 0.5);
+    box-shadow: 0 14px 24px -12px color-mix(in srgb, var(--accent) 52%, transparent);
   }
   .btn:hover .btn-arrow { transform: translateX(4px); }
 }
@@ -205,84 +208,100 @@ a { color: var(--accent); font-weight: 600; text-decoration: none; transition: c
 }
 .hero-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 2.1rem; }
 
-/* Portrait frame & decoration */
+/* Desktop: Seamless Background-Blended Organic Shape & Motion */
 .portrait {
+  --blob-shape: 46% 54% 42% 58% / 52% 44% 56% 48%;
+  --blob-hover: 54% 46% 52% 48% / 44% 56% 46% 54%;
   position: relative;
-  width: min(100%, 380px);
+  width: min(100%, 365px);
   margin-inline: 0 auto;
-  padding: 12px 12px 0 0;
+  opacity: 0;
+  transform: translateY(22px);
+  animation: archRiseIn 0.95s 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-.portrait-backdrop {
+.portrait-aura {
   position: absolute;
-  inset: 28px 0 36px 28px;
-  border-radius: 16px;
-  background: repeating-linear-gradient(
-    -45deg,
-    rgba(45, 75, 142, 0.14) 0,
-    rgba(45, 75, 142, 0.14) 2px,
-    transparent 2px,
-    transparent 10px
+  inset: 8% -8% -8% 8%;
+  border-radius: var(--blob-shape);
+  background: radial-gradient(
+    circle at 45% 35%,
+    color-mix(in srgb, var(--accent) 22%, var(--plaster)),
+    color-mix(in srgb, var(--plaster-deep) 75%, var(--plaster)) 68%,
+    transparent 88%
   );
-  border: 1px solid rgba(45, 75, 142, 0.24);
+  filter: blur(14px);
   z-index: 0;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  transition: border-radius 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .portrait-frame {
   position: relative; isolation: isolate; z-index: 1;
-  border-radius: 14px;
-  padding: 8px;
-  background: var(--plaster-elevated);
-  border: 1px solid rgba(58, 36, 30, 0.16);
-  box-shadow: 14px 14px 0 var(--accent), 0 24px 40px -24px rgba(30, 19, 15, 0.45);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+  border-radius: var(--blob-shape);
+  background: var(--plaster);
+  box-shadow: 0 24px 48px -26px color-mix(in srgb, var(--plaster-deep) 90%, var(--mahogany));
+  transition: border-radius 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.portrait-frame::before {
+  content: "";
+  position: absolute; inset: 0; z-index: 2;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    transparent 56%,
+    color-mix(in srgb, var(--plaster) 42%, transparent) 84%,
+    color-mix(in srgb, var(--plaster) 82%, transparent) 100%
+  );
+  pointer-events: none;
 }
 .portrait-frame::after {
   content: "";
-  position: absolute; inset: 8px; border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.38);
+  position: absolute; inset: 0; z-index: 3;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 65%
+  );
+  transform: translateX(-140%);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 .portrait img {
-  width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top;
-  border-radius: 10px;
-  background: var(--plaster-deep);
-  clip-path: inset(100% 0 0 0);
-  animation: reveal 1.1s 0.35s cubic-bezier(0.6, 0, 0.2, 1) forwards;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.portrait-tag {
-  position: absolute; right: 20px; bottom: 20px; z-index: 2;
-  padding: 0.32rem 0.78rem;
-  border-radius: 999px;
-  background: rgba(30, 19, 15, 0.84);
-  backdrop-filter: blur(6px);
-  color: var(--plaster);
-  font-family: var(--serif); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.01em;
-  border: 1px solid rgba(237, 232, 223, 0.22);
+  width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%;
+  background: var(--plaster);
+  -webkit-mask-image: radial-gradient(ellipse 76% 80% at 50% 46%, #000 66%, rgba(0, 0, 0, 0.55) 84%, transparent 100%);
+  mask-image: radial-gradient(ellipse 76% 80% at 50% 46%, #000 66%, rgba(0, 0, 0, 0.55) 84%, transparent 100%);
+  transform: scale(1.04);
+  animation: archPhotoSettle 1.1s 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .portrait figcaption {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  margin-top: 1.35rem; padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-  background: var(--plaster-deep);
-  color: var(--muted); font-weight: 500; font-size: 0.9rem;
-}
-.pin-dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(45, 75, 142, 0.16);
+  margin-top: 1.05rem;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
 }
 
 @media (hover: hover) {
   .portrait:hover .portrait-frame {
-    transform: translate(-3px, -4px);
-    box-shadow: 18px 18px 0 var(--accent), 0 28px 46px -22px rgba(30, 19, 15, 0.5);
+    border-radius: var(--blob-hover);
+    transform: translateY(-5px);
+    box-shadow: 0 30px 54px -24px color-mix(in srgb, var(--accent) 28%, var(--plaster));
   }
-  .portrait:hover .portrait-backdrop {
-    transform: translate(4px, 4px);
+  .portrait:hover .portrait-frame::after {
+    transform: translateX(140%);
+  }
+  .portrait:hover .portrait-aura {
+    border-radius: var(--blob-hover);
+    transform: scale(1.05);
   }
   .portrait:hover .portrait img {
-    transform: scale(1.02);
+    transform: scale(1.025);
   }
 }
 
@@ -295,7 +314,20 @@ a { color: var(--accent); font-weight: 600; text-decoration: none; transition: c
 @keyframes rise { to { transform: translateY(0); } }
 @keyframes draw { to { transform: scaleX(1); } }
 @keyframes fade { to { opacity: 1; } }
-@keyframes reveal { to { clip-path: inset(0 0 0 0); } }
+@keyframes archRiseIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes archPhotoSettle {
+  to { transform: scale(1); }
+}
+@keyframes mobilePortraitIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes mobileRingPulse {
+  0%, 100% { transform: scale(1); opacity: 0.75; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
 
 /* Generic sections */
 .section {
@@ -356,7 +388,7 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1.1; }
   width: min(100% - 2.5rem, var(--wrap)); margin: 0 auto 1.5rem;
 }
 .carousel-bar p { margin: 0; font-size: 0.95rem; color: var(--muted); }
-.band-dark .carousel-bar p { color: rgba(237, 232, 223, 0.75); }
+.band-dark .carousel-bar p { color: color-mix(in srgb, var(--plaster) 75%, transparent); }
 .pause {
   position: relative; flex: none; width: 44px; height: 44px; padding: 0;
   color: var(--accent); background: transparent; border: 0; cursor: pointer;
@@ -402,7 +434,7 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1.1; }
   -webkit-user-drag: none;
 }
 .gallery figcaption { margin-top: 0.8rem; color: var(--muted); font-weight: 500; font-size: 0.9rem; }
-.band-dark .gallery figcaption { color: rgba(237, 232, 223, 0.75); }
+.band-dark .gallery figcaption { color: color-mix(in srgb, var(--plaster) 75%, transparent); }
 
 /* About facts */
 .facts {
@@ -477,7 +509,9 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1.1; }
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .line > span, .hero-rule, .hero-body, .portrait img { animation: none; transform: none; opacity: 1; clip-path: none; }
+  .line > span, .hero-rule, .hero-body, .portrait, .portrait img {
+    animation: none; transform: none; opacity: 1;
+  }
 }
 
 /* =====================================================================
@@ -514,13 +548,44 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1.1; }
   .d3 .wi { animation-delay: 0.39s; }
   .hero-rule { grid-column: 1 / -1; height: 3px; margin-block: 1.25rem; animation-delay: 0.6s; }
 
-  .portrait { grid-column: 1; grid-row: 3; position: relative; width: 100%; margin: 0; padding: 0; }
-  .portrait-backdrop { inset: 10px -6px -6px 10px; border-radius: 12px; }
-  .portrait-frame { padding: 4px; border-radius: 12px; box-shadow: 6px 6px 0 var(--accent); }
-  .portrait-frame::after { display: none; }
-  .portrait-tag { right: 10px; bottom: 10px; font-size: 0.68rem; padding: 0.2rem 0.55rem; }
-  .portrait img { aspect-ratio: 4 / 5; object-position: center 22%; border-radius: 8px; animation: reveal 1s 0.5s cubic-bezier(0.6, 0, 0.2, 1) forwards; }
-  .portrait figcaption { margin: 1rem 0 0; font-size: 0.78rem; padding: 0.28rem 0.65rem; opacity: 0; animation: fade 0.6s 1.2s ease forwards; }
+  /* Mobile: Soft Squircle Medallion + Gentle Pulse Glow */
+  .portrait {
+    grid-column: 1; grid-row: 3; position: relative; width: 100%; margin: 0; padding: 0;
+    opacity: 0;
+    animation: mobilePortraitIn 0.85s 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .portrait-aura {
+    inset: -5px;
+    border-radius: 30px;
+    border: 1.5px solid color-mix(in srgb, var(--accent) 48%, transparent);
+    background: radial-gradient(
+      circle at 50% 35%,
+      color-mix(in srgb, var(--accent) 18%, transparent),
+      transparent 75%
+    );
+    filter: none;
+    animation: mobileRingPulse 3.4s 1.1s ease-in-out infinite;
+  }
+  .portrait-frame {
+    border-radius: 26px;
+    padding: 4px;
+    background: var(--plaster-elevated);
+    border: 1px solid color-mix(in srgb, var(--mahogany) 16%, transparent);
+    box-shadow: 0 14px 26px -14px color-mix(in srgb, var(--ink) 36%, transparent);
+  }
+  .portrait-frame::before, .portrait-frame::after { display: none; }
+  .portrait img {
+    aspect-ratio: 4 / 5; object-position: 50% 18%;
+    border-radius: 22px;
+    -webkit-mask-image: none;
+    mask-image: none;
+    transform: none;
+    animation: none;
+  }
+  .portrait figcaption {
+    margin-top: 0.85rem; text-align: center; font-size: 0.8rem;
+    opacity: 0; animation: fade 0.6s 1.1s ease forwards;
+  }
   .hero-sub { grid-column: 2; grid-row: 3; margin: 0; font-size: 1rem; line-height: 1.55; opacity: 0; animation: fade 0.6s 1s ease forwards; }
   .hero-actions {
     grid-column: 1 / -1; grid-row: 4; margin-top: 2rem;
@@ -575,8 +640,8 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1.1; }
 
   .deck-meta { width: min(100% - 2.5rem, 360px); margin: 0 auto; }
   .stories { display: flex; gap: 4px; list-style: none; padding: 0; margin: 0 0 1rem; }
-  .stories li { flex: 1; height: 3px; overflow: hidden; background: rgba(58, 36, 30, 0.2); }
-  .band-dark .stories li { background: rgba(237, 232, 223, 0.25); }
+  .stories li { flex: 1; height: 3px; overflow: hidden; background: color-mix(in srgb, var(--mahogany) 20%, transparent); }
+  .band-dark .stories li { background: color-mix(in srgb, var(--plaster) 25%, transparent); }
   .stories i { display: block; width: 0; height: 100%; background: var(--accent); }
   .band-dark .stories i { background: var(--plaster); }
   .stories .done i { width: 100%; }
@@ -585,7 +650,7 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1.1; }
   .deck-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
   .deck-caption { margin: 0; font-weight: 600; }
   .deck-caption span { margin-right: 0.6rem; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
-  .band-dark .deck-caption span { color: rgba(237, 232, 223, 0.75); }
+  .band-dark .deck-caption span { color: color-mix(in srgb, var(--plaster) 75%, transparent); }
 
   .facts { display: block; }
   .facts > div { display: flex; align-items: baseline; gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
@@ -622,7 +687,7 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1.1; }
 
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
-    .ticker-track, .portrait figcaption, .hero-sub, .hero-actions, .wi { animation: none; opacity: 1; transform: none; }
+    .ticker-track, .portrait figcaption, .hero-sub, .hero-actions, .wi, .portrait-aura { animation: none; opacity: 1; transform: none; }
     .card { transition: none; }
     .stories .active i { animation: none; width: 100%; }
   }
@@ -650,6 +715,6 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1.1; }
 @keyframes wordIn { from { opacity: 0; transform: translateY(0.7em); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn::before, .btn, .site-header nav a, .site-header nav a::after, .portrait-frame, .portrait-backdrop, .portrait img, .btn-arrow { transition: none; }
+  .btn::before, .btn, .site-header nav a, .site-header nav a::after, .portrait-frame, .portrait-frame::after, .portrait-aura, .portrait img, .btn-arrow { transition: none; }
   .ch, .sw, .has-motion .hero-actions { animation: none; opacity: 1; transform: none; }
 }
