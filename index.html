@@ -28,7 +28,6 @@
         <a href="#contact">Contact</a>
       </nav>
       <a class="header-cv" href="assets/Rainul_Hossain_Resume.pdf" download>CV</a>
-      <a class="header-cv" href="assets/Rainul_Resume.pdf" download>Resume</a>
     </div>
   </header>
 
@@ -45,24 +44,32 @@
           <div class="hero-body">
             <p class="hero-sub">Flutter app developer building cross-platform mobile apps with clean architecture, offline storage and polished interfaces.</p>
             <p class="hero-actions">
-              <a class="btn btn-solid" href="#projects">See my projects</a>
-              <a class="btn btn-outline" href="assets/Rainul_Hossain_Resume.pdf" download>Download CV</a>
-              <a class="btn btn-outline" href="assets/Rainul_Resume.pdf" download>Download CV</a>
+              <a class="btn btn-solid" href="#projects"><span>See my projects</span><span class="btn-arrow" aria-hidden="true">→</span></a>
+              <a class="btn btn-outline" href="assets/Rainul_Hossain_Resume.pdf" download><span>Download CV</span><span class="btn-arrow" aria-hidden="true">↓</span></a>
             </p>
           </div>
         </div>
 
         <figure class="portrait">
+          <div class="portrait-backdrop" aria-hidden="true"></div>
           <div class="portrait-frame">
             <img src="assets/images/rafi.webp" width="800" height="1000" alt="Portrait of Rainul Hossain Rafi, smiling and looking to the side">
+            <span class="portrait-tag">Flutter &amp; Dart</span>
           </div>
-          <figcaption>Dhaka, Bangladesh</figcaption>
+          <figcaption><span class="pin-dot" aria-hidden="true"></span>Dhaka, Bangladesh</figcaption>
         </figure>
       </div>
     </section>
 
     <div class="ticker" aria-hidden="true">
-      <div class="ticker-track"><div class="ticker-group"><span>Flutter</span><span>Dart</span><span>Provider</span><span>SQLite</span><span>REST API</span><span>fl_chart</span><span>Clean architecture</span><span>Responsive UI</span><span>Figma to Flutter</span><span>Git</span></div><div class="ticker-group"><span>Flutter</span><span>Dart</span><span>Provider</span><span>SQLite</span><span>REST API</span><span>fl_chart</span><span>Clean architecture</span><span>Responsive UI</span><span>Figma to Flutter</span><span>Git</span></div></div>
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>Flutter</span><span>Dart</span><span>Provider</span><span>SQLite</span><span>REST API</span><span>fl_chart</span><span>Clean architecture</span><span>Responsive UI</span><span>Figma to Flutter</span><span>Git</span>
+        </div>
+        <div class="ticker-group">
+          <span>Flutter</span><span>Dart</span><span>Provider</span><span>SQLite</span><span>REST API</span><span>fl_chart</span><span>Clean architecture</span><span>Responsive UI</span><span>Figma to Flutter</span><span>Git</span>
+        </div>
+      </div>
     </div>
 
     <section id="projects" class="projects">
@@ -74,7 +81,7 @@
         <div class="wrap project-head">
           <div class="project-title">
             <h3>Finance Tracker</h3>
-            <p class="stack">Flutter, Dart, Provider, SQLite, fl_chart</p>
+            <p class="stack">Android budget tracker</p>
           </div>
           <div class="project-info">
             <p class="summary">An Android budget tracker where each spending category has a monthly budget and every expense reduces the remaining amount. Data is stored locally in SQLite.</p>
@@ -85,26 +92,18 @@
               <li>Money is stored as integers to avoid floating point errors, and a database migration moves data from version 1 to 2.</li>
               <li>Published as an installable APK through GitHub Releases.</li>
             </ul>
-            <p class="links">
-              <a class="btn btn-solid" href="https://github.com/RainulRafi/finance-tracker/releases" target="_blank" rel="noopener noreferrer">Download APK</a>
-              <a class="btn btn-outline" href="https://github.com/RainulRafi/finance-tracker" target="_blank" rel="noopener noreferrer">Source code</a>
-            <p class="stack">Android budget tracker</p>
-          </div>
-          <div class="project-info">
-            <p class="summary">Every spending category has a monthly budget, and each expense reduces what is left. Everything is stored on the phone.</p>
             <p class="label">Built with</p>
             <ul class="built">
               <li>Flutter</li><li>Dart</li><li>Provider</li><li>SQLite</li><li>fl_chart</li>
             </ul>
             <p class="links">
-              <a class="btn btn-solid" href="https://github.com/RainulRafi/finance-tracker/releases" target="_blank" rel="noopener noreferrer">Download APK</a>
-              <a class="btn btn-outline" href="https://github.com/RainulRafi/finance-tracker" target="_blank" rel="noopener noreferrer">Details on GitHub</a>
+              <a class="btn btn-solid" href="https://github.com/RainulRafi/finance-tracker/releases" target="_blank" rel="noopener noreferrer"><span>Download APK</span><span class="btn-arrow" aria-hidden="true">↓</span></a>
+              <a class="btn btn-outline" href="https://github.com/RainulRafi/finance-tracker" target="_blank" rel="noopener noreferrer"><span>Source code</span><span class="btn-arrow" aria-hidden="true">→</span></a>
             </p>
           </div>
         </div>
 
         <div class="band band-light">
-        <div class="band">
           <div class="gallery" role="region" aria-label="Finance Tracker screenshots" tabindex="0">
             <figure><img src="assets/images/finance-home.webp" width="540" height="1170" loading="lazy" alt="Home screen showing the remaining monthly budget and spending sections"><figcaption>Home</figcaption></figure>
             <figure><img src="assets/images/finance-home-dark.webp" width="540" height="1170" loading="lazy" alt="Home screen in dark theme"><figcaption>Dark theme</figcaption></figure>
@@ -120,44 +119,28 @@
         <div class="wrap project-head">
           <div class="project-title">
             <h3>ShopLite</h3>
-            <p class="stack">Flutter, Dart</p>
+            <p class="stack">Android shopping app</p>
           </div>
           <div class="project-info">
-            <p class="summary">A shopping app that covers the whole journey, from browsing products to tracking an order.</p>
+            <p class="summary">A practice shopping app that covers a whole product, from browsing and the cart to checkout, orders and an account area. Nothing is charged and nothing is delivered.</p>
             <ul>
               <li>Browse by category, search, sort and filter across 190+ products.</li>
               <li>Cart with coupon codes and a progress bar toward free shipping.</li>
               <li>Checkout with standard or express delivery and cash on delivery.</li>
               <li>Order tracking timeline, plus an account area with orders, addresses and wishlist.</li>
             </ul>
-            <p class="links">
-              <a class="btn btn-outline" href="https://github.com/RainulRafi/shoplite" target="_blank" rel="noopener noreferrer">Source code</a>
-            <p class="stack">Android shopping app</p>
-          </div>
-          <div class="project-info">
-            <p class="summary">A practice shopping app that covers a whole product, from browsing and the cart to checkout, orders and an account area. Nothing is charged and nothing is delivered.</p>
             <p class="label">Built with</p>
             <ul class="built">
               <li>Flutter</li><li>Dart</li><li>Provider</li><li>Dio</li><li>SQLite</li><li>flutter_secure_storage</li><li>REST API</li>
             </ul>
             <p class="links">
-              <a class="btn btn-solid" href="https://github.com/RainulRafi/shoplite/releases/latest" target="_blank" rel="noopener noreferrer">Download APK</a>
-              <a class="btn btn-outline" href="https://github.com/RainulRafi/shoplite" target="_blank" rel="noopener noreferrer">Details on GitHub</a>
+              <a class="btn btn-solid" href="https://github.com/RainulRafi/shoplite/releases/latest" target="_blank" rel="noopener noreferrer"><span>Download APK</span><span class="btn-arrow" aria-hidden="true">↓</span></a>
+              <a class="btn btn-outline" href="https://github.com/RainulRafi/shoplite" target="_blank" rel="noopener noreferrer"><span>Source code</span><span class="btn-arrow" aria-hidden="true">→</span></a>
             </p>
           </div>
         </div>
 
         <div class="band band-dark">
-          <div class="gallery" role="region" aria-label="ShopLite screenshots" tabindex="0">
-            <figure><img src="assets/images/shoplite-home.webp" width="540" height="1170" loading="lazy" alt="ShopLite home screen with categories and deals"><figcaption>Home</figcaption></figure>
-            <figure><img src="assets/images/shoplite-shop.webp" width="540" height="1170" loading="lazy" alt="Shop screen with search, sort and filter"><figcaption>Shop</figcaption></figure>
-            <figure><img src="assets/images/shoplite-details.webp" width="540" height="1170" loading="lazy" alt="Product details screen"><figcaption>Details</figcaption></figure>
-            <figure><img src="assets/images/shoplite-cart.webp" width="540" height="1170" loading="lazy" alt="Cart screen with coupon field and free shipping progress"><figcaption>Cart</figcaption></figure>
-            <figure><img src="assets/images/shoplite-checkout.webp" width="540" height="1170" loading="lazy" alt="Checkout screen with delivery and payment options"><figcaption>Checkout</figcaption></figure>
-            <figure><img src="assets/images/shoplite-placed.webp" width="540" height="1170" loading="lazy" alt="Order placed confirmation screen"><figcaption>Order placed</figcaption></figure>
-            <figure><img src="assets/images/shoplite-tracking.webp" width="540" height="1170" loading="lazy" alt="Order details screen with a progress timeline"><figcaption>Tracking</figcaption></figure>
-            <figure><img src="assets/images/shoplite-account.webp" width="540" height="1170" loading="lazy" alt="Account screen with orders, addresses and wishlist"><figcaption>Account</figcaption></figure>
-        <div class="band">
           <div class="gallery" role="region" aria-label="ShopLite screenshots" tabindex="0">
             <figure><img src="assets/images/shoplite-home.webp" width="540" height="1170" loading="lazy" alt="ShopLite home screen with search, categories and deals"><figcaption>Home</figcaption></figure>
             <figure><img src="assets/images/shoplite-shop.webp" width="540" height="1170" loading="lazy" alt="Shop screen with search, sort and filter"><figcaption>Shop</figcaption></figure>
@@ -184,7 +167,6 @@
         <dl class="facts">
           <div><dt>2</dt><dd>Flutter apps built</dd></div>
           <div><dt>3.52</dt><dd>CGPA in B.Sc. CSE</dd></div>
-          <div><dt>3.37</dt><dd>CGPA in B.Sc. CSE</dd></div>
           <div><dt>5.00</dt><dd>GPA in SSC and HSC</dd></div>
           <div><dt>6</dt><dd>Programming languages</dd></div>
         </dl>
@@ -264,8 +246,7 @@
           <li><span class="label">LinkedIn</span><a href="https://linkedin.com/in/rainulhossainrafi" target="_blank" rel="noopener noreferrer">linkedin.com/in/rainulhossainrafi</a></li>
         </ul>
         <p class="contact-cta">
-          <a class="btn btn-solid" href="assets/Rainul_Hossain_Resume.pdf" download>Download CV</a>
-          <a class="btn btn-solid" href="assets/Rainul_Resume.pdf" download>Download Resume</a>
+          <a class="btn btn-solid" href="assets/Rainul_Hossain_Resume.pdf" download><span>Download CV</span><span class="btn-arrow" aria-hidden="true">↓</span></a>
         </p>
       </div>
     </section>

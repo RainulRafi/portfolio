@@ -1,9 +1,5 @@
 "use strict";
 
-/* ------------------------------------------------------------------
-   Contact details are assembled here so simple bots cannot scrape them
-   from the HTML. Edit them in this one place.
-------------------------------------------------------------------- */
 const CONTACT = {
   email: ["rafihossain242", "gmail.com"].join("@"),
   phone: ["+880", "18346785410"].join("-"),
@@ -27,13 +23,7 @@ function fillYear() {
   if (year) year.textContent = new Date().getFullYear();
 }
 
-/* ------------------------------------------------------------------
-   Endless auto-sliding carousel.
-   The screenshots are cloned before and after the originals, so the
-   strip never runs out. It moves on its own, pauses on hover, touch,
-   keyboard focus and when off screen, and can be dragged or paused.
-------------------------------------------------------------------- */
-const SPEED = 40; // pixels per second
+const SPEED = 40;
 
 function initCarousel(gallery) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -43,7 +33,6 @@ function initCarousel(gallery) {
   const bar = buildBar(items.length, reduceMotion);
   gallery.parentElement.insertBefore(bar.element, gallery);
 
-  // With reduced motion the strip stays still and scrolls by hand only.
   if (reduceMotion) return;
 
   items.forEach((item, i) => item.classList.toggle("raised", i % 2 === 1));
@@ -54,8 +43,8 @@ function initCarousel(gallery) {
   gallery.classList.add("is-looping");
 
   const hold = { user: false, hover: false, focus: false, button: false, offscreen: true };
-  let period = 0;   // width of one full set of screenshots
-  let pos = 0;      // our own float scroll position
+  let period = 0;
+  let pos = 0;
   let last = performance.now();
   let drag = null;
   let holdTimer = 0;
@@ -79,7 +68,6 @@ function initCarousel(gallery) {
     holdTimer = setTimeout(() => setHold("user", false), 1800);
   }
 
-  // Keep the view inside the middle set; the sets look identical, so no jump is visible.
   function wrap() {
     const x = gallery.scrollLeft;
     let shift = 0;
@@ -118,7 +106,6 @@ function initCarousel(gallery) {
   gallery.addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) setHold("focus", true); });
   gallery.addEventListener("focusout", () => setHold("focus", false));
 
-  // Mouse drag to scroll (touch and trackpad already scroll natively).
   gallery.addEventListener("pointerdown", (e) => {
     if (e.pointerType !== "mouse" || e.button !== 0) return;
     drag = { x: e.clientX, left: gallery.scrollLeft };
@@ -150,7 +137,6 @@ function initCarousel(gallery) {
   requestAnimationFrame(tick);
 }
 
-// The pause button is an icon only; CSS draws the bars or the triangle.
 function setPauseState(button, isPaused) {
   button.classList.toggle("is-paused", isPaused);
   button.setAttribute("aria-label", isPaused ? "Play slideshow" : "Pause slideshow");
@@ -185,11 +171,6 @@ function buildBar(count, reduceMotion) {
   return { element, button };
 }
 
-/* ------------------------------------------------------------------
-   Mobile card deck (phones only; CSS hides it on larger screens).
-   Screenshots become a stack of cards that fly away on their own, on
-   tap or on swipe, with story style progress bars underneath.
-------------------------------------------------------------------- */
 const MOBILE = window.matchMedia("(max-width: 759px)");
 const REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)");
 const DECK_MS = 2800;
@@ -263,7 +244,7 @@ function initDeck(gallery) {
       li.classList.toggle("done", i < current);
       li.classList.remove("active");
     });
-    void deck.offsetWidth; // restart the progress animation
+    void deck.offsetWidth;
     segs[current].classList.add("active");
     count.textContent = `${current + 1} / ${n}`;
     name.textContent = names[current];
@@ -340,11 +321,6 @@ function initDeck(gallery) {
   paint();
 }
 
-/* ------------------------------------------------------------------
-   Mobile extras: scroll reveal, number count-up, bottom tab bar.
-   The styles for these live inside the mobile media query, so on
-   desktop they do nothing.
-------------------------------------------------------------------- */
 function initReveal() {
   const selector = [
     ".section > h2", ".section-head h2", ".lead", ".content > p", ".facts > div", ".skills > div",
@@ -391,12 +367,21 @@ function initCountUp() {
 
 function initTabbar() {
   const tabs = Array.from(document.querySelectorAll(".tabbar a"));
-  if (!tabs.length) return;
+  const topNavLinks = Array.from(document.querySelectorAll(".site-header nav a"));
+  if (!tabs.length && !topNavLinks.length) return;
+
   const tabFor = { top: "top", projects: "projects", about: "about", skills: "skills", education: "skills", contact: "contact" };
-  const setActive = (id) => tabs.forEach((a) => {
-    if (a.dataset.tab === tabFor[id]) a.setAttribute("aria-current", "true");
-    else a.removeAttribute("aria-current");
-  });
+  const setActive = (id) => {
+    const mapped = tabFor[id];
+    tabs.forEach((a) => {
+      if (a.dataset.tab === mapped) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+    topNavLinks.forEach((a) => {
+      const targetId = (a.getAttribute("href") || "").replace("#", "");
+      a.classList.toggle("is-active", targetId === id);
+    });
+  };
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => { if (entry.isIntersecting) setActive(entry.target.dataset.sec); });
@@ -416,10 +401,6 @@ function initTabbar() {
   setActive("top");
 }
 
-/* ------------------------------------------------------------------
-   Hero text motion: the name rises letter by letter, the intro appears
-   word by word. Skipped when the visitor prefers reduced motion.
-------------------------------------------------------------------- */
 function initHeroMotion() {
   const hero = document.querySelector(".hero");
   if (!hero || REDUCE.matches) return;
@@ -449,15 +430,13 @@ function initHeroMotion() {
   hero.classList.add("has-motion");
 }
 
-/* ------------------------------------------------------------------ */
 initHeroMotion();
 fillContact();
 fillYear();
 document.querySelectorAll(".gallery").forEach((gallery) => {
-  initDeck(gallery);      // must run first: it reads the original screenshots
+  initDeck(gallery);
   initCarousel(gallery);
 });
 initReveal();
 initCountUp();
-initTabbar();
 initTabbar();
