@@ -459,4 +459,8 @@ document.querySelectorAll(".gallery").forEach((gallery) => {
 });
 initReveal();
 initCountUp();
+<<<<<<< HEAD
 initTabbar();
+=======
+initTabbar();
+>>>>>>> 1340e5b4939ba53888b15eeaf4fc874a1530f912
